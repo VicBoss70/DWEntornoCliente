@@ -188,7 +188,7 @@ form.addEventListener("reset", () => {
   console.log("Formulario borrado");
 });
 
-// TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
+
 
 
 // ============================================================
