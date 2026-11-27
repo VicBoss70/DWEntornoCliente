@@ -170,8 +170,23 @@ function comprobarCorreos() {
 email.addEventListener("input", comprobarCorreos);
 email2.addEventListener("input", comprobarCorreos);
 
-// TODO: que el error desaparezca en cuanto se corrige: a cada campo, un "input" que llame a quitarError()
-//       si campo.checkValidity() ya es true.
+const todosLosCampos = form.querySelectorAll("input, select, textarea");
+todosLosCampos.forEach((campo) => {
+  campo.addEventListener("input", () => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
+
+// Al borrar, quito los errores y vuelvo a poner el contador a 0 y el nivel a 5
+form.addEventListener("reset", () => {
+  email2.setCustomValidity("");
+  todosLosCampos.forEach((campo) => quitarError(campo));
+  contador.textContent = 0;
+  valorNivel.textContent = 5;
+  console.log("Formulario borrado");
+});
 
 // TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
 
