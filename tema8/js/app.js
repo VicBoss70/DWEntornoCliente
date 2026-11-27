@@ -102,6 +102,32 @@ form.addEventListener("submit", (e) => {
   //         si no, mostrarError(campo, mensajeDe(campo)) y apúntate el primero que falla.
   // TODO 4: si alguno ha fallado, pon el foco en el primero (focus()) y no sigas (return).
   // TODO 5: si todo está bien, envíalo de verdad: e.target.submit().
+    // De momento no se envía: primero compruebo yo los campos
+  e.preventDefault();
+
+  const campos = e.target.querySelectorAll("input, select, textarea");
+  let primeroQueFalla = null;
+
+  campos.forEach((campo) => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    } else {
+      mostrarError(campo, mensajeDe(campo));
+      if (primeroQueFalla === null) {
+        primeroQueFalla = campo;
+      }
+    }
+  });
+
+  if (primeroQueFalla !== null) {
+    primeroQueFalla.focus();
+    console.warn("Formulario con errores, primer fallo:", primeroQueFalla.id);
+    return;
+  }
+
+  // Todo bien: ahora sí se envía de verdad (submit() no vuelve a lanzar este evento)
+  console.log("Formulario correcto, enviando");
+  e.target.submit();
 });
 
 
