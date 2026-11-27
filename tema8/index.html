@@ -100,7 +100,57 @@
               <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
                          con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
                          (textarea con su contador) y la casilla de las condiciones. -->
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
 
+                <div class="mb-3">
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select id="modalidad" name="modalidad" class="form-select" required>
+                    <option value="">Elige una opción…</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="online">Online</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <p class="form-label mb-1">Taller *</p>
+                  <div class="form-check">
+                    <input type="radio" id="taller-html" name="taller" value="html" class="form-check-input" required>
+                    <label for="taller-html" class="form-check-label">HTML y CSS</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" id="taller-js" name="taller" value="javascript" class="form-check-input" required>
+                    <label for="taller-js" class="form-check-label">JavaScript</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" id="taller-git" name="taller" value="git" class="form-check-input" required>
+                    <label for="taller-git" class="form-check-label">Git y GitHub</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="nivel" class="form-label">Tu nivel de JavaScript: <output id="valorNivel" for="nivel">5</output></label>
+                  <input type="range" id="nivel" name="nivel" class="form-range" min="0" max="10" value="5">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="comentarios" class="form-label">Comentarios</label>
+                  <textarea id="comentarios" name="comentarios" class="form-control" rows="3" maxlength="300"></textarea>
+                  <div class="form-text"><span id="contador">0</span> / 300 caracteres</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input" required>
+                    <label for="condiciones" class="form-check-label">Acepto las condiciones de la inscripción *</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </fieldset>
               <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
 
             </form>
