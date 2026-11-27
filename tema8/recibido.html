@@ -35,6 +35,23 @@
              · un párrafo #consulta donde se verá la parte de la URL que empieza por ?
              · una tabla de Bootstrap con dos columnas, «Campo (name)» y «Valor», y el <tbody id="datos"> vacío
              · un enlace «Volver al formulario» a index.html -->
+                     <p class="mb-1 small text-body-secondary">Parte de la URL desde el ?</p>
+        <p id="consulta" class="font-monospace text-break mb-3"></p>
+
+        <div id="sinDatos" class="alert alert-warning d-none" role="alert">
+          No ha llegado ningún dato. Rellena el formulario y pulsa «Enviar inscripción».
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle">
+            <thead class="table-primary">
+              <tr><th scope="col">Campo (name)</th><th scope="col">Valor</th></tr>
+            </thead>
+            <tbody id="datos"></tbody>
+          </table>
+        </div>
+
+        <a href="index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Volver al formulario</a>
       </div>
     </section>
   </main>
