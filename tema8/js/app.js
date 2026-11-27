@@ -31,11 +31,19 @@ function mostrarError(campo, mensaje) {
 }
 
 function quitarError(campo) {
-  // TODO: lo contrario de mostrarError(): quita "is-invalid" al campo, vacía su .invalid-feedback
-  //       y quítale "d-block".
-  //       Ojo con los radio: el error es de todo el grupo. Si campo.type es "radio", quita "is-invalid"
-  //       a todos los de su grupo: form.querySelectorAll(`[name="${campo.name}"]`).
+// Lo contrario de mostrarError: quita el borde rojo y vacía y oculta el mensaje
+  // En los radio el error es de todo el grupo, así que se quita a todos
+  const afectados = campo.type === "radio"
+    ? form.querySelectorAll(`[name="${campo.name}"]`)
+    : [campo];
+  afectados.forEach((c) => c.classList.remove("is-invalid"));
+
+  const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
+  aviso.textContent = "";
+  aviso.classList.remove("d-block");
 }
+
+
 
 
 // ============================================================
@@ -44,8 +52,15 @@ function quitarError(campo) {
 
 // El texto de cada campo obligatorio cuando está vacío. La clave es el name (o el id, si no tiene name)
 const OBLIGATORIOS = {
-  nombre: "Escribe tu nombre y apellidos."
+  nombre: "Escribe tu nombre y apellidos.",
   // TODO: email, email2, nacimiento, modalidad, taller y condiciones
+
+  email: "Escribe tu correo electrónico.",
+  email2: "Repite tu correo electrónico.",
+  nacimiento: "Elige tu fecha de nacimiento.",
+  modalidad: "Elige una modalidad.",
+  taller: "Elige un taller.",
+  condiciones: "Tienes que aceptar las condiciones."
 };
 
 function mensajeDe(campo) {
@@ -55,6 +70,23 @@ function mensajeDe(campo) {
   //       · tooShort → «Escribe al menos N caracteres.» (campo.minLength)
   //       · patternMismatch, rangeUnderflow o rangeOverflow → campo.title
   //       · customError → campo.validationMessage (el de setCustomValidity)
+    const v = campo.validity;
+  if (v.valueMissing) {
+    return OBLIGATORIOS[campo.name || campo.id];
+  }
+  if (v.typeMismatch) {
+    return "Escribe un correo válido, por ejemplo nombre@dominio.es.";
+  }
+  if (v.tooShort) {
+    return `Escribe al menos ${campo.minLength} caracteres.`;
+  }
+  if (v.patternMismatch || v.rangeUnderflow || v.rangeOverflow) {
+    return campo.title;
+  }
+  if (v.customError) {
+    return campo.validationMessage;
+  }
+  return "Revisa este campo.";
 }
 
 
