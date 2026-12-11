@@ -254,12 +254,24 @@ idea.addEventListener("input", () => {
   idea.classList.remove("is-invalid");
 });
 
-// TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
-//       · const li = e.target.closest("li"); si es null, no hagas nada;
-//       · si lo pulsado (e.target) tiene la clase "btn-close", borra el li con remove();
-//       · si no, alterna en el li las clases "text-decoration-line-through" y "text-body-secondary";
-//       · al final, actualizarTotal().
-//       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
+ideas.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+
+  if (li === null || !ideas.contains(li)) {
+    return;
+  }
+
+  if (e.target.closest(".btn-close") !== null) {
+    li.remove();
+    console.log("Ejercicio 4 · idea borrada");
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-body-secondary");
+    console.log("Ejercicio 4 · estado de idea cambiado");
+  }
+
+  actualizarTotal();
+});
 
 actualizarTotal();
 
