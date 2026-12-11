@@ -40,9 +40,25 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+const btnPropiedad = document.querySelector("#btnPropiedad");
+
+btnPropiedad.onclick = () => {
+  anotar1("propiedad .onclick", "primer manejador");
+};
+
+btnPropiedad.onclick = () => {
+  anotar1("propiedad .onclick", "segundo manejador");
+};
+
+const btnListener = document.querySelector("#btnListener");
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "primer manejador");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener", "segundo manejador");
+});
 
 // TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
 
