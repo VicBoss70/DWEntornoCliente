@@ -1,59 +1,55 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** [Héctor Sascha Garía Rodríguez] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
+En esta práctica fui completando seis ejercicios dentro de la misma página. Empecé comparando qué pasa al pulsar botones y terminé guardando preferencias en cookies. Para ver los resultados usé la propia página y los mensajes de la consola; no tuve que recurrir a ventanas `alert()`.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+La abro desde VS Code con **Live Server** y pulso **Go Live**. Esto es necesario para el último ejercicio, porque las preferencias se guardan en cookies y no funcionan igual si abro el HTML con doble clic. Para ver los mensajes de `console.log()`, abro las herramientas del navegador con F12.
 
 ## Capturas
 
-### a) La página recién cargada
+Las imágenes que aparecen ahora son todavía los carteles de ejemplo de la plantilla. Tengo que sustituirlas por capturas de mi página funcionando y conservar estos nombres de archivo.
 
-<img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
+### a) Página recién cargada
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+<img src="capturas/a-pagina.png" alt="Captura propia de la página recién cargada" width="600">
 
-### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
+[Cuando añada mi captura: aquí se tiene que ver la página al abrirla, mi nombre en la barra superior y el mensaje inicial del ejercicio de cookies.]
 
-<img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
+### b) Ejercicios 1 y 2: eventos y teclado
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+<img src="capturas/b-ej1-ej2.png" alt="Captura propia de los ejercicios de eventos y teclado" width="600">
+
+En el primer ejercicio vi la diferencia entre las dos formas de asignar el clic: con `.onclick` solo queda la segunda función que escribí, pero con `addEventListener` se ejecutan las dos. Después usé `keydown` para enseñar la tecla pulsada. `e.key` muestra el carácter (por ejemplo, `A`) y `e.code` identifica la tecla física (por ejemplo, `KeyA`), así que pueden dar información distinta si cambio el idioma del teclado. **En mi captura pondré el resultado de pulsar los botones y la tecla que probé.**
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
-<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
+<img src="capturas/c-ej3-ej4.png" alt="Captura propia de captura, burbujeo y lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+Al hacer clic en «interior», el evento pasa primero por «exterior», «medio» e «interior» durante la captura. Luego vuelve desde «interior» hacia fuera durante el burbujeo. Si activo «Parar en medio», se corta al llegar a esa caja y «exterior» ya no aparece al final. `target` sigue siendo el elemento donde empezó el clic; `currentTarget` cambia según la caja cuyo manejador se está ejecutando. Para las ideas dejé el manejador en la lista, así que también sirve para los elementos que se añaden después. **En mi captura pondré el orden que me salió y una idea nueva tachada.**
 
 ### d) Ejercicio 5: expresiones regulares
 
-<img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
+<img src="capturas/d-ej5-regex.png" alt="Captura propia del comprobador de expresiones regulares" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+En el comprobador cada campo tiene su propia regla. Por ejemplo, `612345678` encaja como teléfono, pero `512345678` no, porque empieza por 5. Los símbolos `^` y `$` hacen que la expresión mire la cadena completa, no solo una parte. Al ocultar los teléfonos usé `g` para reemplazarlos todos; sin esa bandera solo cambiaría la primera coincidencia. **En mi captura mostraré campos que pasan y que fallan la comprobación.**
 
 ### e) Ejercicio 6: preferencias en cookies
 
-<img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
+<img src="capturas/e-ej6-cookies.png" alt="Captura propia de las preferencias guardadas" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+En el último ejercicio guardo el nombre y el tema que elijo. Al recargar, `mostrarPreferencias()` vuelve a leer las cookies y deja la página con ese tema. `max-age` marca cuánto duran, `path=/` permite leerlas en la página y `SameSite=Lax` limita cuándo se envían en otras solicitudes. El botón de borrar las elimina poniendo su duración a cero. **En mi captura pondré el tema oscuro después de recargar y describiré las cookies que aparecen.**
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+La delegación funciona porque el clic de una idea también sube por sus elementos contenedores hasta llegar a la lista. Así puedo gestionar las ideas nuevas sin poner un manejador en cada una. Las expresiones regulares me sirven para avisar enseguida si un dato tiene mal formato, aunque alguien puede saltarse esa comprobación desde el navegador. Por eso el servidor también tendría que validar los datos. En una cookie guardaría cosas sencillas, como el tema elegido; no guardaría contraseñas ni información privada.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [Eventos del DOM · MDN](https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model/Events)
+- [Expresiones regulares · MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions)
+- [Document.cookie · MDN](https://developer.mozilla.org/es/docs/Web/API/Document/cookie)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado ChatGPT para consultar cómo resolver algunos apartados y para ordenar la explicación de este README. He revisado el código que me propuso y lo estoy comparando con el enunciado. **Antes de entregar, completaré esta parte con los cambios que hice por mi cuenta y las pruebas que realicé en Live Server.**

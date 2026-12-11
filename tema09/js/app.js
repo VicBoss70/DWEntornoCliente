@@ -227,9 +227,6 @@ function crearIdea(texto) {
 
   console.log(`Ejercicio 4 · idea añadida: ${texto}`);
 }
-function crearIdea(texto) {
-
-}
 
 const formIdea = document.querySelector("#formIdea");
 
