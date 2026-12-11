@@ -418,7 +418,16 @@ formPrefs.addEventListener("submit", (e) => {
   console.log("Ejercicio 6 · preferencias guardadas");
 });
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+
+  formPrefs.reset();
+  nombre6.classList.remove("is-invalid");
+  mostrarPreferencias();
+
+  console.log("Ejercicio 6 · preferencias borradas");
+});
 
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
