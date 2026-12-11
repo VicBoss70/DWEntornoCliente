@@ -345,10 +345,7 @@ function guardarCookie(nombre, valor) {
   document.cookie = `${nombre}=${encodeURIComponent(valor)}; max-age=${TREINTA_DIAS}; path=/; SameSite=Lax`;
 }
 
-// TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
-//       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
-//       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
-//       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
+
 function leerCookie(nombre) {
 const prefijo = `${nombre}=`;
   const cookie = document.cookie
@@ -362,7 +359,7 @@ const prefijo = `${nombre}=`;
   return decodeURIComponent(cookie.slice(prefijo.length));
 }
 
-// TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
+
 function borrarCookie(nombre) {
     document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
   console.log(`Ejercicio 6 · cookie borrada: ${nombre}`);
@@ -373,13 +370,31 @@ function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
-function mostrarPreferencias() {
 
+function mostrarPreferencias() {
+const nombre = leerCookie("nombre");
+  const temaGuardado = leerCookie("tema");
+  const tema = temaGuardado === "oscuro" ? "oscuro" : "claro";
+
+  aplicarTema(tema);
+
+  document.querySelector("#temaClaro").checked = tema === "claro";
+  document.querySelector("#temaOscuro").checked = tema === "oscuro";
+
+  nombre6.value = nombre === null ? "" : nombre;
+
+  const saludo = document.querySelector("#saludo");
+
+  if (nombre !== null) {
+    saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+  } else if (temaGuardado !== null) {
+    saludo.textContent = `Tu tema es el ${tema}.`;
+  } else {
+    saludo.textContent = "No hay preferencias guardadas.";
+  }
+
+  document.querySelector("#verCookies").textContent =
+    document.cookie || "(vacío)";
 }
 
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
