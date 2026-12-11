@@ -289,11 +289,31 @@ const REGLAS = {
   correo: /^[^\s@]+@[^\s@]+\.[A-Z]{2,}$/i
 };
 
-// TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
-//       · el campo es e.target y su expresión, REGLAS[e.target.id];
-//       · escribe la expresión en #patron con String();
-//       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
-//       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+const comprobador = document.querySelector("#comprobador");
+const patron = document.querySelector("#patron");
+
+comprobador.addEventListener("input", (e) => {
+  const campo = e.target;
+  const expresion = REGLAS[campo.id];
+
+  if (expresion === undefined) {
+    return;
+  }
+
+  patron.textContent = String(expresion);
+
+  if (campo.value.trim() === "") {
+    campo.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+
+  const esValido = expresion.test(campo.value);
+
+  campo.classList.toggle("is-valid", esValido);
+  campo.classList.toggle("is-invalid", !esValido);
+
+  console.log(`Ejercicio 5 · ${campo.id}: ${esValido ? "válido" : "no válido"}`);
+});
 
 // TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
 //       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
