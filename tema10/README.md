@@ -1,16 +1,17 @@
 # Tarea 10 · Cafetería con patrones
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** [Hector Sascha Garcia Rodriguez] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 10.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema10`.
-> 2. Casi todo viene hecho. Tu trabajo está donde pone `TODO`: en `index.html` y en los cuatro archivos de `js/`.
-> 3. Ábrela siempre con Live Server: con doble clic (`file://`) el navegador no carga los módulos.
-> 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
+Esta carpeta contiene mi cafetería web del tema 10. En ella puedo elegir una bebida, añadir extras y gestionar el pedido.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
+Cómo probarla:
+
+1. Abro la carpeta `tema10` en Visual Studio Code.
+2. Inicio Live Server desde `index.html`.
+3. Abro la consola del navegador con F12 para ver los mensajes.
+4. Elijo una bebida y, si quiero, marco uno o varios extras.
+5. Pulso **Añadir al pedido** para ver la bebida, el precio y el total.
+6. Uso la × para quitar una bebida o pulso **Vaciar** para borrar el pedido
 
 ## Capturas
 
@@ -30,8 +31,8 @@
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+[Al quitar una bebida, pintarPedido actualiza las líneas y el total, pintarContador actualiza el contador, anotar añade una entrada al registro y firmar actualiza la firma]
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+[Usé ChatGPT para aclarar el enunciado, organizar la tarea por apartados y recibir ejemplos de código. Revisé e incorporé los cambios en VS Code, personalicé la cafetería con mis datos y comprobé el resultado con Live Server y la consola del navegador.]
