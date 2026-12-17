@@ -266,7 +266,16 @@ ideas.addEventListener("click", (e) => {
     li.classList.toggle("text-body-secondary");
     console.log("Ejercicio 4 · estado de idea cambiado");
   }
-
+ideas.addEventListener("dblclick", (e) => {
+  const li = e.target.closest("li");
+  if (li === null || !ideas.contains(li) || e.target.closest(".btn-close") !== null) {
+    return;
+  }
+  li.classList.toggle("border-warning");
+  li.classList.toggle("border-2");
+  const destacada = li.classList.contains("border-warning");
+  console.log(`Ejercicio 4 · idea ${destacada ? "destacada" : "sin destacar"}`);
+});  
   actualizarTotal();
 });
 
