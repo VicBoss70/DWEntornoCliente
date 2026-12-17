@@ -17,7 +17,7 @@
 
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
-import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { pintarPedido, pintarContador, anotar, firmar } from "./vista.js";
 console.log("app.js cargado como módulo");
 
 
@@ -35,6 +35,7 @@ const pedido = Pedido.obtener();
 pedido.suscribir(pintarPedido);
 pedido.suscribir(pintarContador);
 pedido.suscribir(anotar);
+pedido.suscribir(firmar);
 
   
 // ============================================================
