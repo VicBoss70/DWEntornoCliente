@@ -24,7 +24,7 @@
 
 <img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
-[La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
+[Mi bebida especial cuesta 1,50 € porque parte de 1 € y suma 0,10 € por cada una de las cinco letras de mi nombre. Con canela cuesta 1,80 €: el extra añade 0,30 €]
 
 ### c) Ejercicio 3: el pedido avisa
 
